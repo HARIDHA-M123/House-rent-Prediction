@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict House Rent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h1>🏡 Predict House Rent</h1>
+            
+            <form action="/predict" method="POST">
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <select id="location" name="location" required>
+                        <option value="">Select Location</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="delhi">Delhi</option>
+                        <option value="bangalore">Bangalore</option>
+                        <option value="hyderabad">Hyderabad</option>
+                        <option value="chennai">Chennai</option>
+                        <option value="kolkata">Kolkata</option>
+                        <option value="pune">Pune</option>
+                        <option value="ahmedabad">Ahmedabad</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="property_type">Property Type</label>
+                    <select id="property_type" name="property_type" required>
+                        <option value="">Select Property Type</option>
+                        <option value="apartment">Apartment</option>
+                        <option value="house">House</option>
+                        <option value="villa">Villa</option>
+                        <option value="studio">Studio</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bedroom">Bedrooms</label>
+                        <input type="number" id="bedroom" name="bedroom" min="1" max="10" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bathroom">Bathrooms</label>
+                        <input type="number" id="bathroom" name="bathroom" min="1" max="10" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="area">Area (sq ft)</label>
+                        <input type="number" id="area" name="area" step="0.1" min="100" max="50000" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="floor">Floor Number</label>
+                        <input type="number" id="floor" name="floor" min="0" max="100" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="furnishing_status">Furnishing Status</label>
+                    <select id="furnishing_status" name="furnishing_status" required>
+                        <option value="">Select Furnishing Status</option>
+                        <option value="unfurnished">Unfurnished</option>
+                        <option value="semi-furnished">Semi-Furnished</option>
+                        <option value="furnished">Furnished</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-primary">Predict Rent</button>
+            </form>
+            
+            <a href="/" class="back-link">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

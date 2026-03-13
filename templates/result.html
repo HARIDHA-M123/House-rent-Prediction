@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="result-container">
+            <h1>🎯 Prediction Result</h1>
+            
+            <div class="result-box">
+                <h2>Predicted Monthly Rent</h2>
+                <div class="rent-amount">₹{{ predicted_rent }}</div>
+            </div>
+            
+            <div class="details-section">
+                <h3>Property Details:</h3>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <strong>Location:</strong> {{ location|title }}
+                    </div>
+                    <div class="detail-item">
+                        <strong>Property Type:</strong> {{ property_type|title }}
+                    </div>
+                    <div class="detail-item">
+                        <strong>Bedrooms:</strong> {{ bedroom }} BHK
+                    </div>
+                    <div class="detail-item">
+                        <strong>Bathrooms:</strong> {{ bathroom }}
+                    </div>
+                    <div class="detail-item">
+                        <strong>Area:</strong> {{ area }} sq ft
+                    </div>
+                    <div class="detail-item">
+                        <strong>Floor:</strong> {{ floor }}
+                    </div>
+                    <div class="detail-item">
+                        <strong>Furnishing:</strong> {{ furnishing_status|title }}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="/predict" class="btn-primary">Predict Another</a>
+                <a href="/" class="btn-secondary">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
